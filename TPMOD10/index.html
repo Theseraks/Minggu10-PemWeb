@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sapa Menggunakan AJAX dan PHP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            padding: 32px;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #495057;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 14px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #0d6efd;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #0d6efd;
+            color: #ffffff;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #0b5ed7;
+        }
+
+        .response-title {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 12px;
+        }
+
+        .response-box {
+            padding: 14px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            color: #495057;
+        }
+
+        .response-box.error {
+            background-color: #f8d7da;
+            border-color: #f5c2c7;
+            color: #842029;
+        }
+
+        .response-box.success {
+            background-color: #d1e7dd;
+            border-color: #badbcc;
+            color: #0f5132;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Form Sapa Menggunakan AJAX dan PHP</h1>
+
+        <form id="sapaForm">
+            <div class="form-group">
+                <label for="nama">Masukkan Nama Anda:</label>
+                <input type="text" id="nama" name="nama" placeholder="Contoh: Alex" autocomplete="off">
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" id="kirimBtn">Kirim</button>
+            </div>
+        </form>
+
+        <div class="response-title">Respon Server:</div>
+        <div id="responseArea" class="response-box">Menunggu input...</div>
+    </div>
+
+    <script>
+        const form = document.getElementById('sapaForm');
+        const namaInput = document.getElementById('nama');
+        const responseArea = document.getElementById('responseArea');
+
+        form.addEventListener('submit', async function (event) {
+            event.preventDefault();
+
+            const formData = new FormData();
+            formData.append('nama', namaInput.value);
+
+            try {
+                const response = await fetch('server.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await response.text();
+                responseArea.textContent = text;
+
+                responseArea.classList.remove('error', 'success');
+                if (!response.ok) {
+                    responseArea.classList.add('error');
+                } else {
+                    responseArea.classList.add('success');
+                }
+            } catch (error) {
+                responseArea.textContent = 'Terjadi kesalahan saat menghubungi server.';
+                responseArea.classList.remove('success');
+                responseArea.classList.add('error');
+            }
+        });
+    </script>
+</body>
+</html>
